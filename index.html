@@ -558,6 +558,10 @@ button,input{font:inherit;}
   html{scroll-behavior:auto;}
   .snow-layer{display:none;}
 }
+.gift-block{border-top:1px solid var(--line); margin-top:22px; padding-top:22px;}
+.gift-block h3{margin:0 0 6px; font-size:20px;}
+.gift-block p{margin:0 0 12px; color:var(--ink-2);}
+.btn-link{display:inline-flex; align-items:center; justify-content:center; text-decoration:none;}
 </style>
 </head>
 <body>
@@ -649,6 +653,15 @@ button,input{font:inherit;}
         <button type="button" class="btn btn-ghost" id="btn-restart">Пройти ещё раз</button>
       </div>
       <p class="hint" id="copy-hint" role="status"></p>
+      <div class="gift-block" id="gift-block" hidden>
+  <h3>Подарок за прохождение квиза</h3>
+  <p>Вы прошли все вопросы. Забирайте календарь 2027.</p>
+  <a class="btn btn-amber btn-link" id="btn-gift"
+     href="./Calendar_2027.png"
+     download="Календарь_2027.png">
+    Скачать календарь 2027 (PNG)
+  </a>
+</div>
     </div>
   </section>
 
@@ -795,7 +808,7 @@ button,input{font:inherit;}
       text: 'Какие возможности Сферума педагоги используют для учёбы и общения?',
       options: [
         'Только электронный дневник',
-        'Видеозвонки и онлайн-занятия, учебные чаты с классом и родителями, публикацию материалов',
+        'Видеозвонки и онлайн-занятия, опросы, учебные чаты с классом и родителями, публикацию материалов',
         'Только проверку домашних заданий',
         'Только электронную почту'
       ],
@@ -917,9 +930,10 @@ button,input{font:inherit;}
     certCanvas: $('cert-canvas'),
     btnDownload: $('btn-download'),
     btnCopy: $('btn-copy'),
-    btnRestart: $('btn-restart'),
-    copyHint: $('copy-hint')
-  };
+      btnRestart: $('btn-restart'),
+  giftBlock: $('gift-block'),
+  copyHint: $('copy-hint')
+};
 
   var certLogo = new Image();
   var logoEl = $('brand-logo');
@@ -1223,6 +1237,7 @@ button,input{font:inherit;}
     showScreen('result');
     updateProgress();
     drawCertificate();
+    els.giftBlock.hidden = false;
   }
 
   function restart() {
@@ -1231,6 +1246,7 @@ button,input{font:inherit;}
     state.answered = false;
     state.results = [];
     els.nameInput.value = '';
+    els.giftBlock.hidden = true;
     els.copyHint.textContent = '';
     els.nameError.hidden = true;
     els.nameInput.classList.remove('is-invalid');
